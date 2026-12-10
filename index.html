@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#123d2b">
   <meta name="description" content="Gestion professionnelle des versements de caisse EMO Business.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="EMO Business">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <title>EMO Business — Versements</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,6 +88,7 @@
     $('closeSettings').addEventListener('click',function(){$('settings').hidden=true;});$('settingsForm').addEventListener('submit',function(e){e.preventDefault();var shop=$('editShop').value.trim(),manager=$('editManager').value.trim(),wa=digits($('editWa').value);if(!shop||!manager){$('settingsError').textContent='Le nom de la boutique et du gérant sont obligatoires.';return;}if(wa.length<9){$('settingsError').textContent='Vérifiez le numéro WhatsApp avec son indicatif.';return;}cfg.shop=shop;cfg.manager=manager;cfg.wa=wa;write('emo_v2_settings',cfg);$('settings').hidden=true;renderOverview();say('Réglages enregistrés.');});
     $('year').textContent=new Date().getFullYear();
     if(cfg){active=true;$('gate').hidden=true;}else openGate();refresh();
+    if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./service-worker.js').catch(function(){ });});}
   })();
   </script>
 </body>
